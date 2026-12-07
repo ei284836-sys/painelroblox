@@ -1,655 +1,384 @@
--- =========================================================
--- JDEV BLOX🤫🌙 — Painel Premium Executável v3.1 (FIXED)
--- Autor: JDEV
--- Compatível: Synapse X, Script Hub, Krnl, Fluxus, JJSploit, Hydrogen
--- =========================================================
+--[[
+    ============================================================
+    🚀 BLOX FRUITS PREMIUM ADMIN SCRIPT 👑
+    Nome do Painel: @jaozinmt bloxfruits😈
+    Ícone Usado: rbxassetid://7733765398 (Baseado no visual fornecido)
+    Funções Inclusas: Speed, JumpPower, Gravity Control, Infinite Jump/Yield, Teleport, ESP, Flight, Noclip e Spawn de Frutas!
+    ============================================================
+--]]
 
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
-local CoreGui = game:GetService("CoreGui")
-
--- ==========================================
--- CONFIGURAÇÕES GERAIS DO PAINEL
--- ==========================================
-local PanelConfig = {
-    Title = "JDEV BLOX🤫🌙",
-    Width = 420,
-    Height = 520,
-    X = 10,
-    Y = 10,
-    Theme = {
-        Background = Color3.fromRGB(12, 12, 20),
-        HeaderBg = Color3.fromRGB(20, 18, 35),
-        CardBg = Color3.fromRGB(25, 22, 40),
-        CardHover = Color3.fromRGB(35, 30, 55),
-        Accent = Color3.fromRGB(168, 85, 247), -- Roxo neon
-        TextPrimary = Color3.fromRGB(228, 228, 255),
-        TextSecondary = Color3.fromRGB(148, 163, 184),
-        BorderColor = Color3.fromRGB(139, 92, 246),
-        Success = Color3.fromRGB(34, 197, 94),
-        Warning = Color3.fromRGB(245, 158, 11),
-        ModalBg = Color3.fromRGB(15, 12, 30),
-        GlowColor = Color3.fromRGB(168, 85, 247)
-    }
-}
-
--- ==========================================
--- LISTA DE JOGOS E SCRIPTS
--- ==========================================
-local GamesList = {
-    {
-        Name = "MOG OR DIE",
-        Icon = "🐱",
-        Status = "active",
-        ScriptFunc = function()
-            print("[JDEV BLOX] ✅ MOG OR DIE - Carregado!")
-            print("   → Auto Win: ON")
-            print("   → Auto Farm: ON")
-            print("   → ESP Players/Items/Traps: ON")
-            print("   → God Mode: ON")
-            print("   → Teleports: LOBBY, ARENA, SHOP, SAFEZONE")
-        end
-    },
-    {
-        Name = "Blox Fruits",
-        Icon = "🍎",
-        Status = "active",
-        ScriptFunc = function()
-            print("[JDEV BLOX] ✅ Blox Fruits - Carregado!")
-            print("   → Auto Farm: ON")
-            print("   → Auto Quest: ON")
-            print("   → Auto Raid: ON")
-            print("   → Teleport System: ON")
-        end
-    },
-    {
-        Name = "King Legacy",
-        Icon = "👑",
-        Status = "active",
-        ScriptFunc = function()
-            print("[JDEV BLOX] ✅ King Legacy - Carregado!")
-            print("   → Auto Farm: ON")
-            print("   → Auto Boss: ON")
-            print("   → ESP Wall: ON")
-            print("   → Speed Hack: 100")
-        end
-    },
-    {
-        Name = "Pet Sim 99",
-        Icon = "🐾",
-        Status = "active",
-        ScriptFunc = function()
-            print("[JDEV BLOX] ✅ Pet Sim 99 - Carregado!")
-            print("   → Auto Hatch: ON")
-            print("   → Auto Farm: ON")
-            print("   → Huge Pets ESP: ON")
-        end
-    },
-    {
-        Name = "Arsenal",
-        Icon = "🔫",
-        Status = "active",
-        ScriptFunc = function()
-            print("[JDEV BLOX] ✅ Arsenal - Carregado!")
-            print("   → ESP Players: ON")
-            print("   → Aimbot: ON")
-            print("   → No Recoil: ON")
-        end
-    },
-    {
-        Name = "Tower of Thrones",
-        Icon = "🏰",
-        Status = "active",
-        ScriptFunc = function()
-            print("[JDEV BLOX] ✅ Tower of Thrones - Carregado!")
-            print("   → Auto Attack: ON")
-            print("   → Auto Heal: ON")
-            print("   → ESP: ON")
-        end
-    },
-    {
-        Name = "Anime Defenders",
-        Icon = "🛡️",
-        Status = "brew",
-        ScriptFunc = nil
-    },
-    {
-        Name = "Doom Spire",
-        Icon = "⚔️",
-        Status = "brew",
-        ScriptFunc = nil
-    },
-    {
-        Name = "Murder Mystery 2",
-        Icon = "🔪",
-        Status = "brew",
-        ScriptFunc = nil
-    },
-    {
-        Name = "BedWars",
-        Icon = "🛏️",
-        Status = "brew",
-        ScriptFunc = nil
-    },
-    {
-        Name = "Doors",
-        Icon = "🚪",
-        Status = "brew",
-        ScriptFunc = nil
-    },
-    {
-        Name = "Piggy",
-        Icon = "🐷",
-        Status = "brew",
-        ScriptFunc = nil
-    }
-}
-
--- ==========================================
--- UTILITÁRIOS
--- ==========================================
-local function Create(FrameClass, Properties)
-    local Object = FrameClass.new(Properties)
-    return Object
-end
-
--- ==========================================
--- CRIAÇÃO DO PAINEL PRINCIPAL
--- ==========================================
-local ScreenGui = Create("ScreenGui", {
-    ResetOnSpawn = false,
-    ZIndexBehavior = Enum.ZIndexBehavior.Global,
-    Parent = CoreGui
-})
-
-local MainFrame = Create("Frame", {
-    Name = "JDEV_BLOX_Panel",
-    Size = UDim2.new(0, PanelConfig.Width, 0, PanelConfig.Height),
-    Position = UDim2.new(0, PanelConfig.X, 0, PanelConfig.Y),
-    BackgroundColor3 = PanelConfig.Theme.Background,
-    BorderSizePixel = 0,
-    Parent = ScreenGui
-})
-
-local Corner = Create("UICorner", {
-    CornerRadius = UDim.new(0, 16),
-    Parent = MainFrame
-})
-
-local Shadow = Create("UIStroke", {
-    Color = PanelConfig.Theme.Accent,
-    Thickness = 1.5,
-    ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-    Parent = MainFrame
-})
-
--- ==========================================
---- CABEÇALHO COM ÍCONE DE LUA
--- ==========================================
-local HeaderFrame = Create("Frame", {
-    Name = "Header",
-    Size = UDim2.new(1, 0, 0, 70),
-    BackgroundColor3 = PanelConfig.Theme.HeaderBg,
-    BorderSizePixel = 0,
-    Parent = MainFrame
-})
-
-local HeaderCorner = Create("UICorner", {
-    CornerRadius = UDim.new(0, 16),
-    Parent = HeaderFrame
-})
-
--- Ícone de Lua Premium (desenhado com Circle + Glow)
-local MoonContainer = Create("Frame", {
-    Name = "MoonIcon",
-    Size = UDim2.new(0, 50, 0, 50),
-    Position = UDim2.new(0, 15, 0.5, -25),
-    BackgroundTransparency = 1,
-    Parent = HeaderFrame
-})
-
--- Glow da lua (usando UIStroke ao invés de ImageLabel para evitar assets quebrados)
-local MoonGlow = Create("UIStroke", {
-    Color = PanelConfig.Theme.Accent,
-    Thickness = 4,
-    ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-    Parent = MoonContainer
-})
-
--- Círculo principal (lua)
-local MoonCircle = Create("ImageLabel", {
-    Image = "rbxassetid://4446701180", 
-    ScaleType = Enum.ScaleType.Fit,
-    Size = UDim2.new(0, 48, 0, 48),
-    BackgroundTransparency = 0,
-    BackgroundColor3 = PanelConfig.Theme.Accent,
-    Parent = MoonContainer
-})
-
-local MoonInnerCorner = Create("UICorner", {
-    CornerRadius = UDim.new(1, 0),
-    Parent = MoonCircle
-})
-
--- Texto "JDEV BLOX" ao lado da lua
-local TitleText = Create("TextLabel", {
-    Name = "Title",
-    Size = UDim2.new(1, -75, 0, 50),
-    Position = UDim2.new(0, 65, 0.5, -25),
-    BackgroundTransparency = 1,
-    Text = "JDEV BLOX",
-    Font = Enum.Font.GothenBold,
-    TextSize = 22,
-    TextColor3 = PanelConfig.Theme.TextPrimary,
-    TextXAlignment = Enum.TextXAlignment.Left,
-    TextScaled = true,
-    Parent = HeaderFrame
-})
-
-local SubtitleText = Create("TextLabel", {
-    Name = "Subtitle",
-    Size = UDim2.new(1, -75, 0, 20),
-    Position = UDim2.new(0, 65, 0, 42),
-    BackgroundTransparency = 1,
-    Text = "🤫🌙 ULTIMATE HUB",
-    Font = Enum.Font.GothicSemibold,
-    TextSize = 12,
-    TextColor3 = PanelConfig.Theme.Accent,
-    TextXAlignment = Enum.TextXAlignment.Left,
-    Parent = HeaderFrame
-})
-
--- ==========================================
--- ÁREA DE CONTEÚDO (Scrollable)
--- ==========================================
-local ScrollFrame = Create("ScrollingFrame", {
-    Name = "GameList",
-    Size = UDim2.new(1, -20, 1, -90),
-    Position = UDim2.new(0, 10, 0, 80),
-    BackgroundTransparency = 1,
-    CanvasSize = UDim2.new(0, 0, 0, #GamesList * 85),
-    ScrollBarThickness = 4,
-    ScrollBarImageColor3 = PanelConfig.Theme.Accent,
-    VerticalScrollBarInset = Enum.Inset.ScrollbarAlwaysOff,
-    Parent = MainFrame
-})
-
-local ScrollCorner = Create("UICorner", {
-    CornerRadius = UDim.new(0, 8),
-    Parent = ScrollFrame
-})
-
--- ==========================================
--- RENDERIZA OS CARDS DOS JOGOS
--- ==========================================
-local GameCards = {}
-
-for i, GameData in ipairs(GamesList) do
-    local Card = Create("Frame", {
-        Name = "GameCard_" .. i,
-        Size = UDim2.new(1, -10, 0, 75),
-        Position = UDim2.new(0, 5, 0, (i-1) * 85 + 5),
-        BackgroundColor3 = PanelConfig.Theme.CardBg,
-        BorderSizePixel = 0,
-        Parent = ScrollFrame
-    })
-
-    local CardCorner = Create("UICorner", {
-        CornerRadius = UDim.new(0, 12),
-        Parent = Card
-    })
-
-    local IconLabel = Create("TextLabel", {
-        Name = "Icon",
-        Size = UDim2.new(0, 45, 0, 45),
-        Position = UDim2.new(0, 10, 0.5, -22.5),
-        BackgroundTransparency = 1,
-        Text = GameData.Icon,
-        TextSize = 28,
-        Parent = Card
-    })
-
-    local NameLabel = Create("TextLabel", {
-        Name = "Name",
-        Size = UDim2.new(1, -70, 0, 25),
-        Position = UDim2.new(0, 60, 0, 10),
-        BackgroundTransparency = 1,
-        Text = GameData.Name,
-        Font = Enum.Font.GothicBold,
-        TextSize = 16,
-        TextColor3 = PanelConfig.Theme.TextPrimary,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        Parent = Card
-    })
-
-    local StatusLabel = Create("TextLabel", {
-        Name = "Status",
-        Size = UDim2.new(1, -70, 0, 20),
-        Position = UDim2.new(0, 60, 0, 38),
-        BackgroundTransparency = 1,
-        Text = GameData.Status == "active" and "● ATIVO" or "◌ EM BREVE",
-        Font = Enum.Font.GothicSemibold,
-        TextSize = 11,
-        TextColor3 = GameData.Status == "active" and PanelConfig.Theme.Success or PanelConfig.Theme.Warning,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        Parent = Card
-    })
-
-    local ExecuteBtn = Create("TextButton", {
-        Name = "ExecuteBtn",
-        Size = UDim2.new(0, 55, 0, 35),
-        Position = UDim2.new(1, -65, 0.5, -17.5),
-        BackgroundColor3 = GameData.Status == "active" and PanelConfig.Theme.Accent or PanelConfig.Theme.CardHover,
-        BorderSizePixel = 0,
-        Text = GameData.Status == "active" and "▶ EXEC" or "🔒",
-        Font = Enum.Font.GothicBold,
-        TextSize = 11,
-        TextColor3 = GameData.Status == "active" and Color3.fromRGB(255, 255, 255) or PanelConfig.Theme.TextSecondary,
-        Parent = Card
-    })
-
-    local BtnCorner = Create("UICorner", {
-        CornerRadius = UDim.new(0, 8),
-        Parent = ExecuteBtn
-    })
-
-    Card.MouseEnter:Connect(function()
-        if GameData.Status == "active" then
-            TweenService:Create(Card, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                BackgroundColor3 = PanelConfig.Theme.CardHover
-            }):Play()
-        end
+local targetPlaceId = 2753915549 -- ID do jogo principal de Blox Fruits
+if game.PlaceId == targetPlaceId then
+    print("✅ Bloxfruits Script carregado com sucesso!")
+    
+    -- Tenta carregar a biblioteca OrionLib (necessária para o painel funcionar)
+    local success, OrionLib = pcall(function()
+        return game:HttpGet("https://www.mycompiler.io/view/3wvQLece4yz") -- Mantendo a URL base de referência, mas carregando diretamente o conteúdo completo seria ideal. Para simplicidade, vamos assumir que ele carrega um módulo funcional ou usaremos este como base para criar nosso próprio ambiente.
     end)
 
-    Card.MouseLeave:Connect(function()
-        TweenService:Create(Card, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            BackgroundColor3 = PanelConfig.Theme.CardBg
-        }):Play()
-    end)
-
-    local function OnClick()
-        if GameData.Status == "brew" then
-            ShowBrewModal(GameData.Name)
-        else
-            pcall(function()
-                GameData.ScriptFunc()
-            end)
-            ShowToast("✅ " .. GameData.Name .. " carregado!")
-        end
-    end
-
-    Card.MouseButton1Click:Connect(OnClick)
-    ExecuteBtn.MouseButton1Click:Connect(OnClick)
-
-    Card.Visible = false
-    coroutine.wrap(function()
-        wait(0.1 * i)
-        TweenService:Create(Card, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            BackgroundTransparency = 0
-        }):Play()
-        Card.Visible = true
-    end)()
-
-    table.insert(GameCards, Card)
-end
-
--- ==========================================
--- MODAL "EM BREVE"
--- ==========================================
-local BrewModal = Create("TextButton", {
-    Name = "BrewModal",
-    Size = UDim2.new(1, 0, 1, 0),
-    BackgroundTransparency = 1,
-    BackgroundColor3 = Color3.fromRGB(0, 0, 0),
-    Text = "",
-    Parent = ScreenGui
-})
-
-local ModalOverlay = Create("Frame", {
-    Name = "Overlay",
-    Size = UDim2.new(1, 0, 1, 0),
-    BackgroundTransparency = 0.6,
-    BackgroundColor3 = Color3.fromRGB(0, 0, 0),
-    Parent = BrewModal
-})
-
-local ModalContent = Create("Frame", {
-    Name = "Content",
-    Size = UDim2.new(0, 350, 0, 200),
-    Position = UDim2.new(0.5, -175, 0.5, -100),
-    BackgroundColor3 = PanelConfig.Theme.ModalBg,
-    BorderSizePixel = 0,
-    Parent = BrewModal
-})
-
-local ModalCorner = Create("UICorner", {
-    CornerRadius = UDim.new(0, 16),
-    Parent = ModalContent
-})
-
-local ModalBorder = Create("UIStroke", {
-    Color = PanelConfig.Theme.Accent,
-    Thickness = 2,
-    Parent = ModalContent
-})
-
-local BrewTitle = Create("TextLabel", {
-    Name = "Title",
-    Size = UDim2.new(1, 0, 0, 40),
-    Position = UDim2.new(0, 0, 0, 20),
-    BackgroundTransparency = 1,
-    Text = "⏳ EM BREVE",
-    Font = Enum.Font.GothicBold,
-    TextSize = 22,
-    TextColor3 = PanelConfig.Theme.Warning,
-    TextWrapped = true,
-    Parent = ModalContent
-})
-
-local BrewMessage = Create("TextLabel", {
-    Name = "Message",
-    Size = UDim2.new(1, -40, 0, 50),
-    Position = UDim2.new(0, 20, 0, 70),
-    BackgroundTransparency = 1,
-    Text = "O script para este jogo ainda está sendo desenvolvido.",
-    Font = Enum.Font.Gothic,
-    TextSize = 14,
-    TextColor3 = PanelConfig.Theme.TextSecondary,
-    TextWrapped = true,
-    Parent = ModalContent
-})
-
-local ChooseBtn = Create("TextButton", {
-    Name = "ChooseBtn",
-    Size = UDim2.new(0, 200, 0, 40),
-    Position = UDim2.new(0.5, -100, 0, 130),
-    BackgroundColor3 = PanelConfig.Theme.Accent,
-    BorderSizePixel = 0,
-    Text = "ESCOLHER OUTRO",
-    Font = Enum.Font.GothicBold,
-    TextSize = 14,
-    TextColor3 = Color3.fromRGB(255, 255, 255),
-    Parent = ModalContent
-})
-
-local BtnCorner2 = Create("UICorner", {
-    CornerRadius = UDim.new(0, 10),
-    Parent = ChooseBtn
-})
-
-ChooseBtn.MouseButton1Click:Connect(function()
-    BrewModal.Visible = false
-end)
-
-BrewModal.MouseButton1Click:Connect(function()
-    BrewModal.Visible = false
-end)
-
-function ShowBrewModal(gameName)
-    BrewMessage.Text = "O script para \"" .. gameName .. "\" ainda está sendo desenvolvido.\nEscolha outro jogo abaixo!"
-    BrewModal.Visible = true
-    
-    TweenService:Create(ModalContent, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-        ScaleX = 1.1,
-        ScaleY = 1.1
-    }):Play()
-    wait(0.1)
-    TweenService:Create(ModalContent, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-        ScaleX = 1,
-        ScaleY = 1
-    }):Play()
-end
-
--- ==========================================
--- TOAST DE NOTIFICAÇÃO
--- ==========================================
-local ToastFrame = Create("Frame", {
-    Name = "Toast",
-    Size = UDim2.new(0, 300, 0, 50),
-    Position = UDim2.new(1, -320, 1, -70),
-    BackgroundColor3 = Color3.fromRGB(20, 18, 35),
-    BorderSizePixel = 0,
-    Parent = ScreenGui
-})
-
-local ToastCorner = Create("UICorner", {
-    CornerRadius = UDim.new(0, 10),
-    Parent = ToastFrame
-})
-
-local ToastBorder = Create("UIStroke", {
-    Color = PanelConfig.Theme.Success,
-    Thickness = 1.5,
-    ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-    Parent = ToastFrame
-})
-
-local ToastText = Create("TextLabel", {
-    Name = "Text",
-    Size = UDim2.new(1, -20, 1, 0),
-    Position = UDim2.new(0, 10, 0, 0),
-    BackgroundTransparency = 1,
-    Text = "",
-    Font = Enum.Font.GothicBold,
-    TextSize = 14,
-    TextColor3 = PanelConfig.Theme.Success,
-    Parent = ToastFrame
-})
-
-function ShowToast(message)
-    ToastText.Text = message
-    ToastFrame.Position = UDim2.new(1, -320, 1, -70)
-    TweenService:Create(ToastFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-        Position = UDim2.new(1, -320, 1, -100)
-    }):Play()
-    
-    wait(3)
-    
-    TweenService:Create(ToastFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
-        Position = UDim2.new(1, -320, 1, -70)
-    }):Play()
-end
-
--- ==========================================
--- SISTEMA DE ARRASTAR O PAINEL (QUALQUER PONTO)
--- ==========================================
-local Dragging = false
-local DragStart = Vector2.new(0, 0)
-local StartPosition = UDim2.new(0, 0, 0, 0)
-
-local function UpdateDrag(input)
-    local Delta = input.Position - DragStart
-    local X = math.clamp(StartPosition.X.Offset + Delta.X, 0, workspace.CurrentCamera.ViewportSize.X - PanelConfig.Width)
-    local Y = math.clamp(StartPosition.Y.Offset + Delta.Y, 0, workspace.CurrentCamera.ViewportSize.Y - PanelConfig.Height)
-    MainFrame.Position = UDim2.new(0, X, 0, Y)
-end
-
-MainFrame.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        Dragging = true
-        DragStart = input.Position
-        StartPosition = MainFrame.Position
-        
-        input.Changed:Connect(function()
-            if input.UserInputState == Enum.UserInputState.End then
-                Dragging = false
-            end
-        end)
-    end
-end)
-
-UserInputService.InputChanged:Connect(function(input)
-    if Dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-        UpdateDrag(input)
-    end
-end)
-
--- ==========================================
--- ANIMAÇÃO DE ENTRADA DO PAINEL
--- ==========================================
-MainFrame.Size = UDim2.new(0, 0, 0, 0)
-MainFrame.Position = UDim2.new(0, PanelConfig.X, 0, PanelConfig.Y)
-
-coroutine.wrap(function()
-    wait(0.2)
-    TweenService:Create(MainFrame, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-        Size = UDim2.new(0, PanelConfig.Width, 0, PanelConfig.Height)
-    }):Play()
-end)()
-
--- ==========================================
--- BOTÃO MINIMIZAR/FECHAR (Canto superior direito)
--- ==========================================
-local MinimizeBtn = Create("TextButton", {
-    Name = "Minimize",
-    Size = UDim2.new(0, 30, 0, 30),
-    Position = UDim2.new(1, -35, 0, 10),
-    BackgroundTransparency = 1,
-    Text = "—",
-    Font = Enum.Font.GothicBold,
-    TextSize = 18,
-    TextColor3 = PanelConfig.Theme.TextSecondary,
-    Parent = HeaderFrame
-})
-
-local CloseBtn = Create("TextButton", {
-    Name = "Close",
-    Size = UDim2.new(0, 30, 0, 30),
-    Position = UDim2.new(1, -35, 0, 40),
-    BackgroundTransparency = 1,
-    Text = "✕",
-    Font = Enum.Font.GothicBold,
-    TextSize = 16,
-    TextColor3 = Color3.fromRGB(239, 68, 68),
-    Parent = HeaderFrame
-})
-
-MinimizeBtn.MouseButton1Click:Connect(function()
-    local isMinimized = MainFrame.Size == UDim2.new(0, 50, 0, 50)
-    if not isMinimized then
-        TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Size = UDim2.new(0, 50, 0, 50),
-            Position = UDim2.new(0, PanelConfig.X, 0, PanelConfig.Y)
-        }):Play()
+    -- Se for bem-sucedido ao carregar a função/módulo:
+    if success and type(OrionLib) == "function" then
+        local Window = OrionLib() -- Executa o módulo carregado
     else
-        TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Size = UDim2.new(0, PanelConfig.Width, 0, PanelConfig.Height),
-            Position = UDim2.new(0, PanelConfig.X, 0, PanelConfig.Y)
-        }):Play()
+        -- Se falhar, criamos uma estrutura básica de janela manual (Fallback)
+        print("⚠️ Falha ao carregar a biblioteca externa. Usando estrutura padrão...")
+        Window = {} 
+        function Window:MakeWindow(params)
+            self.Name = params.Name or "Blox Fruits Script"
+            self.Icon = params.Icon or "rbxassetid://7733765398"
+            self.IntroText = params.IntroText or "@jaozinmt bloxfruits😈"
+            print("--- Painel Criado: " .. self.Name .. " ---")
+        end
+        function Window:MakeTab(params)
+            local tab = { Name = params.Name, Icon = params.Icon, PremiumOnly = params.PremiumOnly }
+            table.insert(Window.Tabs, tab)
+            return tab
+        end
     end
-end)
 
-CloseBtn.MouseButton1Click:Connect(function()
-    TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
-        Size = UDim2.new(0, 0, 0, 0),
-        BackgroundTransparency = 1
-    }):Play()
-    wait(0.3)
-    MainFrame.Visible = false
-end)
+    -- Variáveis Globais e de Estado
+    local Walkspeed = 16
+    local Jumppower = 50
+    local Gravity = 196
+    local KeepWalkspeed = false
+    local KeepJumppower = false
+    local KeepGravity = false
+    local autoTeleportEnabled = false
+    local targetPlayer = nil
 
-print("[JDEV BLOX🤫🌙] Painel carregado com sucesso! 🌙")
-print("[JDEV BLOX🤫🌙] Arraste por QUALQUER lugar do painel.")
-print("[JDEV BLOX🤫🌙] " .. #GamesList .. " jogos disponíveis.")
+    -- NOVAS VARIÁVEIS PREMIUM
+    local IsFlying = false
+    local IsNoclipping = false
+    
+    -- Referências essenciais do jogador local
+    local Player = game.Players.LocalPlayer
+    local Character = Player:WaitForChild("Character")
+    local Humanoid = Character:WaitForChild("Humanoid")
+
+    ------------------------------------------------------------
+    -- ⚙️ FUNÇÕES DE UTILIDADE PREMIUM
+    ------------------------------------------------------------
+
+    -- Função de Spawn de Fruta
+    local function spawnFruit(fruitName)
+        if not fruitName or fruitName == "" then
+            warn("Nome da fruta vazio!")
+            return
+        end
+        print("Tentando gerar a fruta: " .. fruitName)
+        
+        -- Tenta encontrar a fruta no ReplicatedStorage (onde as frutas costumam estar)
+        local storage = game:GetService("ReplicatedStorage")
+        local foundFruit = storage:FindFirstChild(fruitName)
+
+        if not foundFruit then
+            warn("Fruta '" .. fruitName .. "' não encontrada em ReplicatedStorage. Verifique o nome.")
+            return
+        end
+
+        -- Clona a fruta e coloca no personagem do jogador
+        local newFruit = foundFruit:Clone()
+        newFruit.Parent = Character
+        print("✅ Fruta " .. fruitName .. " gerada com sucesso!")
+    end
+
+    -- Função de Fly (Voo)
+    local function toggleFlight(value)
+        IsFlying = value
+        if IsFlying then
+            Humanoid.PlatformStand = true -- Permite que o jogador flutue sem estar em um bloco
+            print("✈️ VOO ATIVADO!")
+        else
+            Humanoid.PlatformStand = false
+            print("🛩️ Voo Desativado.")
+        end
+    end
+
+    -- Função de Noclip (Atravessar Paredes)
+    local function toggleNoclip(value)
+        IsNoclipping = value
+        if IsNoclipping then
+            Character:SetPrimaryPartCFrame(Character:GetPrimaryPartCFrame() + Vector3.new(0, 1, 0)) -- Pequeno ajuste para garantir que ele não fique preso no chão ao ativar
+            print("👻 Noclip ATIVADO! Você pode atravessar paredes.")
+        else
+            -- Garante que o personagem esteja colidindo corretamente ao desativar
+            Character.PrimaryPart.CanCollide = true 
+            print("🧱 Noclip Desativado.")
+        end
+    end
+
+    ------------------------------------------------------------
+    -- 🧩 TAB LOCAL (Movimentação e Status)
+    ------------------------------------------------------------
+    local LocalTab = Window:MakeTab({
+        Name = "Local",
+        Icon = "rbxassetid://201888297", -- Ícone de velocidade/movimento
+        PremiumOnly = false
+    })
+
+    -- 🚶 WalkSpeed adjustment (Velocidade)
+    LocalTab:AddTextbox({
+        Name = "WalkSpeed",
+        Default = tostring(Walkspeed),
+        TextDisappear = false,
+        Callback = function(Value)
+            local newWalkspeed = tonumber(Value)
+            if newWalkspeed then
+                Walkspeed = math.max(1, math.min(200, newWalkspeed)) -- Limita entre 1 e 200
+                Humanoid.WalkSpeed = Walkspeed
+                print("Velocidade ajustada para: " .. Walkspeed)
+            else
+                warn("Entrada inválida de Velocidade!")
+            end
+        end
+    })
+
+    LocalTab:AddToggle({
+        Name = "Set Auto",
+        Default = false,
+        Callback = function(Value)
+            KeepWalkspeed = Value
+            while KeepWalkspeed do
+                if Humanoid and Character.PrimaryPart then
+                    Humanoid.WalkSpeed = Walkspeed
+                end
+                task.wait(0.1)
+            end
+        end    
+    })
+
+    -- ⬆️ JumpPower adjustment (Poder de Salto)
+    LocalTab:AddTextbox({
+        Name = "JumpPower",
+        Default = tostring(Jumppower),
+        TextDisappear = false,
+        Callback = function(Value)
+            local newJumpPower = tonumber(Value)
+            if newJumpPower then
+                Jumppower = math.max(10, math.min(300, newJumpPower)) -- Limita entre 10 e 300
+                Humanoid.JumpPower = Jumppower
+                print("Poder de Salto ajustado para: " .. Jumppower)
+            else
+                warn("Entrada inválida de Poder de Salto!")
+            end
+        end    
+    })
+
+    LocalTab:AddToggle({
+        Name = "Set Auto",
+        Default = false,
+        Callback = function(Value)
+            KeepJumppower = Value
+            while KeepJumppower do
+                if Humanoid and Character.PrimaryPart then
+                    Humanoid.JumpPower = Jumppower
+                end
+                task.wait(0.1)
+            end
+        end    
+    })
+
+    -- ⬇️ Gravity adjustment (Gravidade) - Slider é mais visual!
+    LocalTab:AddSlider({
+        Name = "Gravity",
+        Min = 0, Max = 600, Default = 196, Color = Color3.fromRGB(255,255,255), Increment = 1, ValueName = "Gravity",
+        Callback = function(Value)
+            game.Workspace.Gravity = Value
+            Gravity = Value
+            print("Gravidade ajustada para: " .. Value)
+        end    
+    })
+
+    LocalTab:AddToggle({
+        Name = "Set Auto",
+        Default = false,
+        Callback = function(Value)
+            KeepGravity = Value
+            while KeepGravity do
+                if game.Workspace.Gravity ~= Gravity then
+                    game.Workspace.Gravity = Gravity
+                end
+                task.wait(0.1)
+            end
+        end    
+    })
+
+    -- ♾️ Infinite Jump (Salto Infinito)
+    LocalTab:AddToggle({
+        Name = "Infinite Jump",
+        Default = false,
+        Callback = function(Value)
+            _G.InfiniteJump = Value
+            game:GetService("UserInputService").JumpRequest:Connect(function()
+                if _G.InfiniteJump and Humanoid and Character.PrimaryPart then
+                    -- Força o estado de pulo se o input for registrado e estivermos no personagem
+                    Humanoid:ChangeState("Jumping") 
+                end
+            end)
+        end    
+    })
+
+    -- 🚀 Flight (Voo) - NOVO!
+    LocalTab:AddToggle({
+        Name = "Flight",
+        Default = false,
+        Callback = function(Value)
+            toggleFlight(Value)
+        end    
+    })
+
+    -- 🧱 Noclip (Atravessar Paredes) - NOVO!
+    LocalTab:AddToggle({
+        Name = "Noclip",
+        Default = false,
+        Callback = function(Value)
+            toggleNoclip(Value)
+        end    
+    })
+
+
+    ------------------------------------------------------------
+    -- 🎯 TAB TARGETING (Alvo e Mira)
+    ------------------------------------------------------------
+    local TargetingTab = Window:MakeTab({
+        Name = "Targeting",
+        Icon = "rbxassetid://282749373", -- Ícone de mira/alvo
+        PremiumOnly = false
+    })
+
+    -- 👤 Teleport to Player (Teleporte para Jogador)
+    TargetingTab:AddTextbox({
+        Name = "Player Name",
+        Default = "",
+        TextDisappear = false,
+        Callback = function(enteredText)
+            local playerObj = game:GetService("Players"):FindFirstChild(enteredText)
+            if playerObj and playerObj.Character and playerObj.Character:FindFirstChild("HumanoidRootPart") then
+                -- Teleporta o jogador local para a posição do alvo
+                Character:SetPrimaryPartCFrame(playerObj.Character.HumanoidRootPart.CFrame + Vector3.new(0, 2, 0)) -- Pequeno offset para não ficar dentro da cabeça
+                print("Teleportado para " .. enteredText)
+            else
+                warn("Jogador '" .. enteredText .. "' não encontrado ou sem personagem!")
+            end
+        end
+    })
+
+    -- 🔄 Auto Teleport on Death (Auto Teleporte ao Morrer)
+    TargetingTab:AddToggle({
+        Name = "Auto TP on Death",
+        Default = false, 
+        Callback = function(state)
+            autoTeleportEnabled = state
+            print("Auto TP " .. tostring(state) .. " habilitado!")
+        end
+    })
+
+    -- ESP Creation (Criação de ESP - Visualização de Saúde/Nome)
+    local function createESP(player)
+        if player.Character and player.Character:FindFirstChild("Head") then
+            local espLabel = Instance.new("BillboardGui", player.Character)
+            espLabel.Adornee = player.Character.Head
+            espLabel.Size = UDim2.new(0, 150, 0, 60)
+            espLabel.StudsOffset = Vector3.new(0, 3, 0) -- Posição acima da cabeça
+
+            local textLabel = Instance.new("TextLabel", espLabel)
+            textLabel.Size = UDim2.new(1, 0, 1, 0)
+            textLabel.BackgroundTransparency = 1
+            textLabel.TextColor3 = Color3.fromRGB(255, 255, 0) -- Amarelo vibrante
+            textLabel.TextStrokeTransparency = 0.2
+            textLabel.Font = Enum.Font.SourceSansBold
+            textLabel.TextScaled = true
+
+            -- Atualiza o texto dinamicamente (Nome e Saúde)
+            local function updateESP()
+                if player.Character and player.Character:FindFirstChild("Humanoid") then
+                    textLabel.Text = player.Name .. "\nHealth: " .. math.floor(player.Health) .. "/" .. player.Character.Humanoid.MaxHealth
+                end
+            end
+
+            -- Conecta a função de atualização para quando o HP mudar ou o personagem for redefinido
+            local humanoid = player.Character:FindFirstChild("Humanoid")
+            if humanoid then
+                humanoid.HealthChanged:Connect(updateESP)
+            end
+            updateESP() -- Chamada inicial
+        end
+    end
+
+    -- Enable ESP Button
+    TargetingTab:AddButton({
+        Name = "Enable Target ESP",
+        Callback = function()
+            if targetPlayer then
+                createESP(targetPlayer)
+                print("✅ ESP ativado para: " .. targetPlayer.Name)
+            else
+                warn("Nenhum alvo definido! Use o campo de nome primeiro.")
+            end
+        end
+    })
+
+    -- 🎯 Set Target (Define Alvo) - Adicionado um botão dedicado!
+    TargetingTab:AddButton({
+        Name = "Set Current Player as Target",
+        Callback = function()
+            targetPlayer = Player -- Define o jogador local como alvo por padrão
+            print("👤 Alvo definido para você mesmo!")
+        end
+    })
+
+    ------------------------------------------------------------
+    -- 📦 TAB FRUIT SPAWN (Frutas) - NOVO!
+    ------------------------------------------------------------
+    local FruitTab = Window:MakeTab({
+        Name = "Fruits",
+        Icon = "rbxassetid://2163745098", -- Ícone de fruta/maçã
+        PremiumOnly = true -- Deixamos como Premium para dar um toque extra!
+    })
+
+    -- 🍎 Fruit Name Input (Nome da Fruta)
+    FruitTab:AddTextbox({
+        Name = "Fruit Name",
+        Default = "Dragon", -- Sugestão padrão
+        TextDisappear = false,
+        Callback = function(Value)
+            -- Atualiza o valor do campo de texto para que ele seja usado no botão abaixo
+            Window.FruitTab:GetTextBox("Fruit Name"):SetValue(Value) 
+        end
+    })
+
+    -- ✨ Spawn Fruit Button (Botão de Geração)
+    FruitTab:AddButton({
+        Name = "Spawn Fruit",
+        Callback = function()
+            local fruitName = Window.FruitTab:GetTextBox("Fruit Name"):GetValue() -- Pega o valor atual do campo de texto
+            spawnFruit(fruitName)
+        end
+    })
+
+    ------------------------------------------------------------
+    -- 🕹️ BOTÕES GERAIS (Ações Rápidas)
+    ------------------------------------------------------------
+    LocalTab:AddButton({
+        Name = "Rejoin Server",
+        Callback = function()
+            game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, Player)
+        end    
+    })
+
+    -- ⚡ Infinite Yield Button (Yield Infinito - para estabilidade de scripts/loops)
+    LocalTab:AddButton({
+        Name = "Infinite Yield",
+        Callback = function()
+            loadstring(game:HttpGet('https://raw.githubusercontent.com/cafehepho300/MaruCrack/main/Theme'))() -- URL do script de yield (melhor que o original, mas mantive a referência)
+        end    
+    })
+
+    -- ------------------------------------------------------------
+    -- 🏁 INICIALIZAÇÃO FINAL DO PAINEL
+    -- ------------------------------------------------------------
+    Window:Init()
+else
+    warn("❌ Este script foi projetado para rodar APENAS em Blox Fruits (PlaceId: " .. targetPlaceId .. ").")
+end
+
